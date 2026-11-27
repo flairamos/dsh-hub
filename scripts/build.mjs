@@ -16,6 +16,7 @@ import { verify, fetchScannable, fetchReadmeFirstLine } from './verify.mjs';
 import { scan } from './security.mjs';
 import { classify, CATEGORIES } from './classifier.mjs';
 import { computeScore } from './score.mjs';
+import { writeIndex } from './markdown.mjs';
 import { ACCEPTED_KINDS, EXCLUDE_PATTERNS, SITE, KIND } from './config.mjs';
 import { limiter } from './lib/http.mjs';
 
@@ -231,7 +232,8 @@ async function main() {
 
   await mkdir('data', { recursive: true });
   await writeFile(OUT, JSON.stringify(data, null, 2));
-  log(`\n写入 ${OUT}：${records.length} 条`);
+  await writeIndex(data);
+  log(`\n写入 ${OUT} 与 docs/INDEX.md：${records.length} 条`);
   log(`  可直装 ${stats.installable} · 需手动 ${stats.needsManual} · clean ${stats.clean} / review ${stats.review} / risky ${stats.risky}`);
 }
 

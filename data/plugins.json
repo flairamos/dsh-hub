@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T04:23:17.080Z",
+  "generatedAt": "2026-11-27T04:24:24.261Z",
   "site": {
     "name": "DSH Hub",
     "tagline": "DeepSeek Harness 插件索引",
@@ -5899,7 +5899,7 @@
       "created_at": "2026-08-19T04:47:42Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 88
     },
     {
@@ -6851,7 +6851,7 @@
       "created_at": "2026-10-07T15:37:36Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 85
     },
     {
@@ -17730,7 +17730,7 @@
       ],
       "kind": "bundle",
       "packageName": "@merziller/prompt-fusion",
-      "packageVersion": "0.5.2",
+      "packageVersion": "0.5.1",
       "packageDir": ".",
       "license": "Apache-2.0",
       "language": "JavaScript",
@@ -17762,7 +17762,7 @@
       "created_at": "2026-11-25T19:18:43Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 67
     },
     {
@@ -19658,7 +19658,7 @@
       "created_at": "2026-11-20T08:07:13Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 65
     },
     {
@@ -23164,7 +23164,7 @@
       "created_at": "2026-08-19T06:01:03Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 61
     },
     {
@@ -24866,7 +24866,7 @@
       "created_at": "2026-11-15T14:01:54Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 59
     },
     {
@@ -24927,7 +24927,7 @@
       "created_at": "2026-10-26T05:48:06Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 59
     },
     {
@@ -28400,7 +28400,7 @@
       "created_at": "2026-11-26T10:12:10Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 56
     },
     {
@@ -28744,7 +28744,7 @@
       "created_at": "2026-11-13T04:29:35Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 55
     },
     {
@@ -28813,7 +28813,7 @@
       "created_at": "2026-11-27T03:24:44Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 55
     },
     {
@@ -28882,7 +28882,7 @@
       "created_at": "2026-11-22T01:55:16Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 55
     },
     {
@@ -28947,7 +28947,7 @@
       "created_at": "2026-11-22T17:54:45Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 55
     },
     {
@@ -29019,7 +29019,7 @@
       "created_at": "2026-11-16T07:06:14Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 55
     },
     {
@@ -29087,7 +29087,7 @@
       "created_at": "2026-11-23T09:25:53Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 55
     },
     {
@@ -29160,7 +29160,7 @@
       "created_at": "2026-11-23T09:25:58Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 55
     },
     {
@@ -29230,7 +29230,7 @@
       "created_at": "2026-11-26T05:25:59Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 55
     },
     {
@@ -29301,7 +29301,7 @@
       "created_at": "2026-11-24T16:08:35Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 55
     },
     {
@@ -29372,7 +29372,7 @@
       "created_at": "2026-11-25T15:08:27Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 55
     },
     {
@@ -29437,7 +29437,7 @@
       "created_at": "2026-11-26T16:18:36Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 55
     },
     {
@@ -29500,7 +29500,7 @@
       "created_at": "2026-11-24T12:11:25Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 55
     },
     {
@@ -29566,7 +29566,7 @@
       "created_at": "2026-11-27T03:41:32Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 55
     },
     {
@@ -29637,7 +29637,7 @@
       "created_at": "2026-11-16T03:07:38Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 55
     },
     {
@@ -29701,7 +29701,7 @@
       "created_at": "2026-11-16T07:38:23Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 55
     },
     {
@@ -29762,7 +29762,7 @@
       "created_at": "2026-11-25T07:29:43Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 55
     },
     {
@@ -29823,7 +29823,7 @@
       "created_at": "2026-11-26T09:43:21Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 55
     },
     {
@@ -36544,7 +36544,7 @@
       "created_at": "2026-11-09T03:33:12Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 54
     },
     {
@@ -36599,7 +36599,7 @@
       "created_at": "2026-11-27T01:34:59Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 54
     },
     {
@@ -38470,7 +38470,7 @@
       "created_at": "2026-11-27T03:49:22Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 50
     },
     {
@@ -38529,7 +38529,7 @@
       "created_at": "2026-11-08T08:23:36Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 50
     },
     {
@@ -38589,7 +38589,7 @@
       "created_at": "2026-11-27T02:07:08Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 50
     },
     {
@@ -38641,7 +38641,7 @@
       "created_at": "2026-10-19T08:44:54Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 50
     },
     {
@@ -42255,7 +42255,7 @@
       "created_at": "2026-11-26T06:34:47Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 46
     },
     {
@@ -43790,7 +43790,7 @@
       "created_at": "2026-09-08T04:39:19Z",
       "isNew": false,
       "firstSeenAt": "2026-11-27T04:10:04.753Z",
-      "lastSeenAt": "2026-11-27T04:23:17.053Z",
+      "lastSeenAt": "2026-11-27T04:24:24.236Z",
       "score": 39
     },
     {
