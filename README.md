@@ -108,7 +108,8 @@ $env:GITHUB_TOKEN = 'ghp_xxx'; npm run crawl
 
 - 每周一 04:17 UTC（北京时间 12:17）自动跑，手动触发走 **Actions → Weekly DSH Plugin Crawl → Run workflow**。
 - 用仓库自带的 `GITHUB_TOKEN` 提高搜索限额，不需要额外配 secret。
-- 跑完自动 `git commit` 更新 `data/plugins.json`，Pages 随即重新部署。
+- 跑完自动 `git commit` 更新 `data/plugins.json` 和 `docs/INDEX.md`，Pages 随即重新部署。
+- 这一周没有变化时也会提一个空提交：GitHub 会在公开仓库 **60 天无提交后自动停用定时任务**，这个空提交当心跳，顺便让「这周跑过了」在提交历史里可见。
 
 ## 数据结构
 

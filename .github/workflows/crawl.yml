@@ -16,7 +16,7 @@ concurrency:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -46,7 +46,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/plugins.json docs/INDEX.md
           if git diff --cached --quiet; then
-            echo "索引没有变化，跳过提交"
+            # 没有变化也留一个空提交：GitHub 会在公开仓库 60 天无提交后自动停用定时任务，
+            # 每周一次的空提交既当心跳，也让「这周跑过了」在历史里可见。
+            git commit --allow-empty -m "chore(crawl): 本轮无变化（保持定时任务存活）"
+            git push
             exit 0
           fi
           COUNT=$(node -e "console.log(require('./data/plugins.json').plugins.length)")
