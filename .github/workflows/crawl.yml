@@ -1,9 +1,9 @@
-name: Daily DSH Plugin Crawl
+name: Weekly DSH Plugin Crawl
 
 on:
   schedule:
-    # 每天 04:37 UTC（北京时间 12:37），避开整点高峰
-    - cron: '37 4 * * *'
+    # 每周一 04:17 UTC（北京时间 12:17），避开整点高峰
+    - cron: '17 4 * * 1'
   workflow_dispatch:
 
 permissions:

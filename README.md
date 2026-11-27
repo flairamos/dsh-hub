@@ -55,7 +55,7 @@ DSH 的插件（bundle）有明确契约：`package.json` 里声明 `dsh.bundle.
 
 ## 索引清单
 
-除了网页，仓库里还有一份自动生成的 Markdown 清单：[docs/INDEX.md](docs/INDEX.md)。它按分类列出全部插件，带仓库链接、简介、标签和安全等级。每天自动更新时，`git diff` 就是「今天新增/移除了哪些插件」。
+除了网页，仓库里还有一份自动生成的 Markdown 清单：[docs/INDEX.md](docs/INDEX.md)。它按分类列出全部插件，带仓库链接、简介、标签和安全等级。每周自动更新时，`git diff` 就是「这一周新增/移除了哪些插件」。
 
 ```bash
 node scripts/markdown.mjs   # 从 data/plugins.json 重新生成 docs/INDEX.md
@@ -102,11 +102,11 @@ $env:GITHUB_TOKEN = 'ghp_xxx'; npm run crawl
 
 页面全部用相对路径，放在用户主页仓库或项目仓库都能跑。
 
-## 每日自动更新
+## 每周自动更新
 
 工作流：`.github/workflows/crawl.yml`
 
-- 每天 04:37 UTC（北京时间 12:37）自动跑，手动触发走 **Actions → Daily DSH Plugin Crawl → Run workflow**。
+- 每周一 04:17 UTC（北京时间 12:17）自动跑，手动触发走 **Actions → Weekly DSH Plugin Crawl → Run workflow**。
 - 用仓库自带的 `GITHUB_TOKEN` 提高搜索限额，不需要额外配 secret。
 - 跑完自动 `git commit` 更新 `data/plugins.json`，Pages 随即重新部署。
 
@@ -173,7 +173,7 @@ $env:GITHUB_TOKEN = 'ghp_xxx'; npm run crawl
 
 ```text
 .
-├── .github/workflows/crawl.yml   # 每日抓取 + 校验 + 提交
+├── .github/workflows/crawl.yml   # 每周抓取 + 校验 + 提交
 ├── assets/
 │   ├── app.js                    # 卡片渲染、搜索、筛选、详情弹窗
 │   ├── styles.css                # 响应式卡片网格（跟随系统深浅色）
@@ -210,7 +210,7 @@ $env:GITHUB_TOKEN = 'ghp_xxx'; npm run crawl
 ## 已知限制
 
 - **GitHub 搜索 API 未认证限额 10 次/分钟**，且按 IP 计。共享出口 IP 很容易被限流，脚本会自动等待重试；正式跑建议配 `GITHUB_TOKEN`。
-- **单次抓取只覆盖搜索前几页**（默认每查询 3 页 × 100 条）。3.5 万个带 topic 的仓库不可能一次全抓，索引是「抽样 + 每日增量」，不是全量目录。
+- **单次抓取只覆盖搜索前几页**（默认每查询 3 页 × 100 条）。3.5 万个带 topic 的仓库不可能一次全抓，索引是「抽样 + 每周增量」，不是全量目录。
 - **结构校验靠静态文件判断**，不真正安装。声称兼容但跑不起来的插件，结构校验拦不住。
 - **分类靠关键词规则**，会有误判；点卡片进详情可以自己判断。
 
