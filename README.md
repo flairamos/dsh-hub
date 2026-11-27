@@ -5,6 +5,8 @@
 > 仓库地址：<https://github.com/flairamos/dsh-hub>
 > 在线地址：<https://flairamos.github.io/dsh-hub/>
 
+![首页预览](docs/preview.png)
+
 ## 为什么不是「topic:dsh-plugin 全收」
 
 GitHub 上带 `dsh-plugin` topic 的仓库有 3.5 万个（还在涨），但里面混着大量装不进 DSH 的东西：插件市场网站、`awesome-*` 清单、桌面客户端外壳、只是顺带提了一句 DSH 的工具。直接按 topic 收录，索引会变成垃圾场。
@@ -183,7 +185,8 @@ $env:GITHUB_TOKEN = 'ghp_xxx'; npm run crawl
 │   ├── plugins.json              # 前端读取的数据（由脚本生成）
 │   └── cache/                    # 搜索结果缓存（不提交）
 ├── docs/
-│   └── INDEX.md                  # 自动生成的 Markdown 清单
+│   ├── INDEX.md                  # 自动生成的 Markdown 清单
+│   └── preview.png               # 首页预览图
 ├── scripts/
 │   ├── config.mjs                # 发现源、收录规则、安全规则、评分权重
 │   ├── discover.mjs              # GitHub 搜索：topic + 排序 + 翻页
