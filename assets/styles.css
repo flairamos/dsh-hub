@@ -37,6 +37,16 @@
   box-sizing: border-box;
 }
 
+/**
+ * hidden 属性必须压过组件自己的 display。
+ * 浏览器默认样式里只有 `[hidden]{display:none}`，作者样式一律优先——
+ * .modal 用了 display:grid，于是弹窗从加载起就一直显示（只有背景和关闭按钮）。
+ * 这一条是兜底，别再删。
+ */
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -412,6 +422,8 @@ code {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+  /* 贴在卡片底部：同一行里标签行数不同的卡片，徽章也能对齐 */
+  margin-top: auto;
   padding-top: 9px;
   border-top: 1px solid var(--border);
   font-size: 12px;
