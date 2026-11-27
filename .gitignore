@@ -1,0 +1,13 @@
+# 依赖（当前零运行时依赖，保留以防以后加）
+node_modules/
+
+# 爬虫本地缓存：搜索结果、日志
+data/cache/
+
+# 本地预览产物
+data/*.preview.json
+
+# 系统文件
+.DS_Store
+Thumbs.db
+*.log

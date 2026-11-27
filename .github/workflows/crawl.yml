@@ -1,0 +1,54 @@
+name: Daily DSH Plugin Crawl
+
+on:
+  schedule:
+    # 每天 04:37 UTC（北京时间 12:37），避开整点高峰
+    - cron: '37 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dsh-hub-crawl
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # 搜索与文件树缓存，减少重复请求
+      - uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: dsh-hub-cache-${{ github.run_id }}
+          restore-keys: dsh-hub-cache-
+
+      - name: Crawl GitHub for DSH plugins
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build.mjs
+
+      - name: Validate data
+        run: node scripts/validate.mjs
+
+      - name: Commit updated index
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/plugins.json
+          if git diff --cached --quiet; then
+            echo "索引没有变化，跳过提交"
+            exit 0
+          fi
+          COUNT=$(node -e "console.log(require('./data/plugins.json').plugins.length)")
+          git commit -m "chore(crawl): 更新插件索引（${COUNT} 个）"
+          git push

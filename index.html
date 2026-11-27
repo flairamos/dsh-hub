@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DSH Hub · DeepSeek Harness 插件索引</title>
+    <meta
+      name="description"
+      content="收录 GitHub 上真正能在 DeepSeek Harness (DSH) 上安装使用的插件：逐个校验 bundle 结构、做初步安全筛查，附仓库地址、简介与标签。"
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <meta property="og:title" content="DSH Hub · DeepSeek Harness 插件索引" />
+    <meta property="og:description" content="能在 DSH 上直装的插件，已校验 bundle 结构并做初步安全检查。" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">◈</span>
+          <span>DSH Hub</span>
+        </a>
+        <nav class="topnav">
+          <a href="#index">索引</a>
+          <a href="#how">收录标准</a>
+          <a href="#safety">安全说明</a>
+          <a href="https://github.com/flairamos/dsh-hub" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="wrap">
+        <h1>能在 DeepSeek Harness 上装起来用的插件</h1>
+        <p class="lede">
+          从 GitHub 上带 <code>dsh-plugin</code> 的仓库里筛出来：逐个拉取
+          <code>package.json</code> 与 <code>cordis.patch.yml</code>，确认是能装进 DSH 的
+          bundle，再对安装脚本、入口代码做一次静态安全筛查。装不上的市场、桌面壳、聚合清单都剔掉了。
+        </p>
+        <div class="hero-stats" id="hero-stats"></div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#index">浏览索引</a>
+          <a class="btn" href="#how">怎么判定「能用」</a>
+        </div>
+      </div>
+    </section>
+
+    <main class="wrap" id="index">
+      <div class="toolbar">
+        <div class="search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="q"
+            type="search"
+            placeholder="搜索插件名、作者、简介、标签…"
+            autocomplete="off"
+            aria-label="搜索插件"
+          />
+        </div>
+        <div class="controls">
+          <label class="field">
+            <span>排序</span>
+            <select id="sort">
+              <option value="score">推荐</option>
+              <option value="stars">星标</option>
+              <option value="updated">最近更新</option>
+              <option value="name">名称</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>安装</span>
+            <select id="kind">
+              <option value="all">全部</option>
+              <option value="bundle">可直装</option>
+              <option value="manual">需手动装配</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="active-filters" id="active-filters"></div>
+
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>没有匹配的插件，换个关键词试试。</p>
+
+      <footer class="page-foot">
+        <span id="generated"></span>
+        <span>·</span>
+        <a href="https://github.com/flairamos/dsh-hub" target="_blank" rel="noopener">提交收录 / 纠错</a>
+      </footer>
+    </main>
+
+    <section class="wrap prose" id="how">
+      <h2>怎么判定「能在 DSH 上使用」</h2>
+      <p>DSH 的插件是一份 bundle：<code>package.json</code> 里声明 <code>dsh.bundle.patch</code>，指向一个装配清单 <code>cordis.patch.yml</code>，清单里用 <code>insert</code> 往 profile 里插入插件行。本索引按这个契约逐个校验：</p>
+      <ol>
+        <li><strong>可直装</strong>：<code>package.json</code> 声明了 <code>dsh.bundle.patch</code>，且指向的 patch 文件真实存在、能解析出 <code>insert</code> / <code>name</code>。</li>
+        <li><strong>需手动装配</strong>：仓库根目录有 <code>cordis.patch.yml</code>，但 <code>package.json</code> 没写 dsh 字段，得自己合并进 profile。</li>
+        <li><strong>子包</strong>：monorepo 里 <code>packages/*</code> 才有真 bundle，根目录不是。</li>
+      </ol>
+      <p>其余情况一律不收：只有 README 的清单仓库、插件市场网站、桌面客户端外壳，以及只打了 topic 却没有任何 bundle 结构的仓库。</p>
+
+      <h2 id="safety">安全边界</h2>
+      <p>
+        每个仓库会做一次<strong>静态</strong>检查：安装期脚本（<code>preinstall</code> / <code>postinstall</code> 等）、
+        <code>eval</code> / <code>new Function</code>、下载并执行远程脚本或二进制、疑似把环境变量外发、硬编码令牌、
+        混淆或压缩到无法人工核查的入口文件、依赖指向 git 或任意 URL。
+      </p>
+      <p class="warn">
+        这只是初步筛查，不是代码审计。静态检查挡不住精心伪装的恶意插件，也一定会把正常构建脚本标成待复核。
+        <strong>安装任何第三方插件前请自己看一遍代码。</strong>标记为「需复核」不等于有恶意，只代表有需要人看一眼的地方。
+      </p>
+    </section>
+
+    <div class="modal" id="modal" hidden>
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" data-close aria-label="关闭">×</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <script src="assets/app.js" type="module"></script>
+  </body>
+</html>

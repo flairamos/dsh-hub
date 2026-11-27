@@ -1,0 +1,29 @@
+{
+  "name": "dsh-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DeepSeek Harness 插件索引：收录 GitHub 上真正能在 DSH 上安装使用的插件，逐个校验 bundle 结构并做初步安全筛查。",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "crawl": "node scripts/build.mjs",
+    "crawl:fast": "node scripts/build.mjs --from-cache",
+    "crawl:fresh": "node scripts/build.mjs --fresh",
+    "dev": "node scripts/serve.mjs",
+    "check": "node scripts/validate.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flairamos/dsh-hub.git"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "plugin-index",
+    "github-pages"
+  ],
+  "license": "MIT"
+}
