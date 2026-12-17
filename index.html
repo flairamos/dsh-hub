@@ -40,6 +40,7 @@
         <div class="hero-stats" id="hero-stats"></div>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#index">浏览索引</a>
+          <button class="btn" type="button" data-copy-index>复制 DSH 索引源地址</button>
           <a class="btn" href="#how">怎么判定「能用」</a>
         </div>
       </div>
@@ -100,6 +101,22 @@
         <li><strong>子包</strong>：monorepo 里 <code>packages/*</code> 才有真 bundle，根目录不是。</li>
       </ol>
       <p>其余情况一律不收：只有 README 的清单仓库、插件市场网站、桌面客户端外壳，以及只打了 topic 却没有任何 bundle 结构的仓库。</p>
+
+      <h2 id="dsh-index">在 DSH 里直接浏览和安装</h2>
+      <p>本仓库同时生成一份 DSH <strong>自定义插件索引</strong>（format 1），可以直接作为索引源添加：</p>
+      <ol>
+        <li>打开 DSH 的<strong>插件</strong>页，在<strong>实验性插件</strong>下启用「自定义插件索引」。</li>
+        <li>切到<strong>发现</strong>标签，点击<strong>添加索引源</strong>。</li>
+        <li>粘贴下面的地址并确认，之后就能在「发现」里搜索、看版本并点安装（安装仍会显示来源确认框）。</li>
+      </ol>
+      <div class="install-box index-source">
+        <code id="index-url">https://flairamos.github.io/dsh-hub/market/index.json</code>
+        <button class="btn" type="button" data-copy-index>复制</button>
+      </div>
+      <p class="warn">
+        该索引只收录可安装的版本与精确来源，不包含本页的静态安全结论；高风险插件不会进入索引，「需复核」的插件会带有
+        <code>Static check: needs review</code> 标签。安装前请回到本页或 GitHub 仓库核对代码。
+      </p>
 
       <h2 id="safety">安全边界</h2>
       <p>

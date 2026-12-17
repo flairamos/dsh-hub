@@ -1,15 +1,17 @@
 # 插件索引清单
 
 > 本文件由 `node scripts/markdown.mjs` 自动生成，**不要手改**。
-> 数据更新于 2026-12-14 21:05 UTC。
+> 数据更新于 2026-12-17 03:04 UTC。
 
-共 **1702** 个插件：可直装 1494 个、需手动装配 208 个；静态检查通过 1583 个、需复核 72 个、高风险 47 个。
+共 **1694** 个插件：可直装 1487 个、需手动装配 207 个；静态检查通过 1575 个、需复核 72 个、高风险 47 个。
 
 安全列只是**静态扫描**结果，不是代码审计；安装第三方插件前请自己看代码。
 
 [← 回到 README](../README.md) · [在线索引](https://flairamos.github.io/dsh-hub/)
 
-## 界面与主题（367）
+DSH format 1 索引源：<https://flairamos.github.io/dsh-hub/market/index.json>（插件页启用「自定义插件索引」→ 发现 → 添加索引源）
+
+## 界面与主题（366）
 
 *侧栏、卡片、主题、TUI、背景装饰*
 
@@ -266,7 +268,6 @@
 | [nzlov/dsh-bing-wallpaper](https://github.com/nzlov/dsh-bing-wallpaper) | Daily Bing wallpapers, image-derived theme colours, and automatic light/dark appearance for DSH Web. | `dsh-bing-wallpaper` `dsh-plugin-theme` `dsh-plugins` | 可直装 | ✅ 通过 | 2026-12-07 |
 | [serein772/dsh-todo-board](https://github.com/serein772/dsh-todo-board) | Sticky-note to-do board for the DSH Web GUI: month calendar, Pomodoro timer, pending summary above the composer. | `dsh-todo-board` `deepseek-harness` `pomodoro` `todo` | 可直装 | ✅ 通过 | 2026-11-30 |
 | [Jjp-520/dsh-temp-branch](https://github.com/Jjp-520/dsh-temp-branch) | dsh临时会话插件，可选带少量上下文进入临时会话，临时会话内容可一键总结并带回主对话 | `dsh-temp-branch` `deepseek-harness` `dsh` `plugin` | 可直装 | ✅ 通过 | 2026-11-30 |
-| [monta-6969/dsh-freecad-draft](https://github.com/monta-6969/dsh-freecad-draft) | FreeCAD-style draft board for DeepSeek Harness: describe a part in one line and it grows a real outline, previewed live in the right sidebar. | `dsh-freecad-draft` `cad` `deepseek-harness` `freecad` | 可直装 | ✅ 通过 | 2026-11-30 |
 | [FlowerSea111222/dsh-send-mode-toggle](https://github.com/FlowerSea111222/dsh-send-mode-toggle) | DSH 插件：在输入框左下角一键切换「插话发送 / 排队发送」，直接读写原生 ui-conversation.busyEnter 设置。 | `dsh-send-mode-toggle` `composer` `deepseek-harness` `dsh` | 可直装 | ✅ 通过 | 2026-11-30 |
 | [xiaoen-07/dsh-clipsnip](https://github.com/xiaoen-07/dsh-clipsnip) | ClipSnip-backed region capture for DeepSeek Harness: global Ctrl+Alt+A hotkey, native selection overlay, clipboard output, composer button, shortcut panel, and a model-facing screenshot tool. | `dsh-clipsnip` `clipsnip` `cordis` `deepseek-harness` | 可直装 | ✅ 通过 | 2026-11-30 |
 | [alifirozjaei/dsh-fa-bidi](https://github.com/alifirozjaei/dsh-fa-bidi) | Per-block right-to-left layout for Persian text in the DeepSeek Harness Web GUI: chat messages and the Markdown preview. | `dsh-fa-bidi` `bidi` `deepseek-harness` `direction` | 可直装 | ✅ 通过 | 2026-11-30 |
@@ -491,7 +492,7 @@
 | [wodaimnd/wxmp](https://github.com/wodaimnd/wxmp) | WeChat Official Account workspace for DSH: draft, layout, cover, publish. | `wxmp` `deepseek` `dsh` `official-account` | 子包 | ✅ 通过 | 2026-11-27 |
 | [PandaColour/dsh-im-bot-plugin](https://github.com/PandaColour/dsh-im-bot-plugin) | Deepseek Harness Plugin 直接接入IM机器人，多人同时回复，隔离工作空间不串上下文 | `dsh-im-bot-plugin` `dsh-plugins` | 子包 | ⚠️ 需复核 | 2026-12-14 |
 
-## 模型与网关（131）
+## 模型与网关（129）
 
 *接入新模型、供应商、配额与路由*
 
@@ -534,7 +535,6 @@
 | [AlaIchhe/dsh-antigravity-acp](https://github.com/AlaIchhe/dsh-antigravity-acp) | Antigravity ACP for DSH 的二次开源分支：识别 xhigh 档位但不暴露、补齐上下文用量锚点（基于 KouzakiUmi/dsh-antigravity-acp，MIT） | `dsh-antigravity-acp` `antigravity` `deepseek-harness` | 可直装 | ✅ 通过 | 2026-12-07 |
 | [Rannist/balance-dsh](https://github.com/Rannist/balance-dsh) | DSH 插件：显示 DeepSeek 账户余额 + 会话 token/费用，含高峰/空闲计费 | `balance-dsh` `deepseek` `deepseek-harness` `deepseek-harness-desktop` | 可直装 | ✅ 通过 | 2026-12-14 |
 | [tia-forge/dsh-tiaforge](https://github.com/tia-forge/dsh-tiaforge) | DSH 博途插件：把 DSH 和西门子博途（TIA Portal）连接起来——自带本机网关并注册 48 个工具，读写真实工程、写 SCL 与梯形图（V17–V21），未授权时只读，不用自己编译 Openness server。 | `dsh-tiaforge` `deepseek` `deepseek-harness` `dsh` | 可直装 | ✅ 通过 | 2026-12-14 |
-| [yxxbc/dsh-balance-plugin](https://github.com/yxxbc/dsh-balance-plugin) | deepSeek 余额监控与用量统计（DSH 动态 Cordis 插件）：余额监控 · 官方充值入口 · 用量统计 · 三方插件管理 | `dsh-balance-plugin` `dsh` `dsh-plugins` `dsharpplus` | 可直装 | ✅ 通过 | 2026-09-08 |
 | [xbzbing/dsh-privacy-gateway](https://github.com/xbzbing/dsh-privacy-gateway) | 隐私网关：密钥、Cookie、个人信息在发给模型前自动脱敏，回复里还原。装上即用，覆盖所有模型。 / Privacy Gateway: keys, cookies and personal data are redacted before they reach the model, and restored in the reply. Install once, covers every model. | `dsh-privacy-gateway` `dsh` `dsh-plugins` `privacy-protection` | 可直装 | ✅ 通过 | 2026-12-07 |
 | [btspoony/dsh-keys-manager](https://github.com/btspoony/dsh-keys-manager) | A DSH plugin that turns one provider API key into a managed pool + more built-in LLM Providers | `dsh-keys-manager` `deepseek-harness` `deepseek-harness-plugin` `dsh` | 可直装 | ✅ 通过 | 2026-12-14 |
 | [3418244301q-star/dsh-session-log-upload](https://github.com/3418244301q-star/dsh-session-log-upload) | Sync DSH session logs from non-official model channels (ollama-local, pi-ai, OpenAI-compatible) to DeepSeek, sharing the built-in watermark. Ships a settings row, a manual upload button, and byte-parity tests against the core plugin. | `dsh-session-log-upload` | 可直装 | ✅ 通过 | 2026-12-14 |
@@ -597,7 +597,6 @@
 | [Vikrant-Aleph/dsh-antigravity-gateway](https://github.com/Vikrant-Aleph/dsh-antigravity-gateway) | 把 Google Antigravity 账号可用的模型接入 DeepSeek Harness，自带 OAuth 登录、按账号实时的模型目录、多账号配额面板与设置页。\|  Brings the Google Antigravity models available to your account into DeepSeek Harness, with built-in OAuth sign-in, a live per-account model list, multi-account quota meters and a settings page. | `dsh-antigravity-gateway` `antigravity` `deepseek-harness` `dsh-plugins` | 可直装 | ✅ 通过 | 2026-11-30 |
 | [NIXOA/dsh-context-hud](https://github.com/NIXOA/dsh-context-hud) | Composer pill showing the running model's wallet balance, with context occupancy, TTFT/TPS and per-channel quota tabs. | `dsh-context-hud` `balance` `deepseek-harness` `dsh` | 可直装 | ✅ 通过 | 2026-11-27 |
 | [nange1107/dsh-omnicat](https://github.com/nange1107/dsh-omnicat) | 全能猫 AI 的 DeepSeek Harness 侧边栏插件：余额/赠送金、用量、模型分时价、API Key 与一键测试。 | `dsh-omnicat` `deepseek-harness` `dsh` `omnicat` | 可直装 | ✅ 通过 | 2026-11-27 |
-| [menhaiez/dsh-web-deepseek](https://github.com/menhaiez/dsh-web-deepseek) | DeepSeek Web in a small window above the sidebar balance: your own account, browser usage limits, no API tokens. | `dsh-web-deepseek` `deepseek` `deepseek-harness` `sidebar` | 可直装 | ✅ 通过 | 2026-11-27 |
 | [li1378380/dsh-file-tools](https://github.com/li1378380/dsh-file-tools) | File toolbox for DeepSeek Harness: full-text search (file_search), disk usage report (disk_report), duplicate file finder (find_duplicates). Read-only, zero-dependency, local. | `dsh-file-tools` `cleanup` `deepseek-harness` `disk` | 可直装 | ✅ 通过 | 2026-11-27 |
 | [AMindFlow/dsh-search-chain](https://github.com/AMindFlow/dsh-search-chain) | 多 provider 降级，确保搜索工具可用且好用：把 Bing RSS、Brave、Exa、Tavily、OpenAI、Gemini、DeepSeek 的搜索能力组成一条有序链，利用各厂商的免费额度聚合出一个高额度、始终可用的 websearch——结果质量比裸 Bing 网页或 webfetch 单抓更好，一个厂商没额度、超时或无结果时自动降级到下一个。 | `dsh-search-chain` `deepseek-harness` `fallback` `search` | 可直装 | ✅ 通过 | 2026-11-27 |
 | [sparkwj/dsh-llama-cpp-provider](https://github.com/sparkwj/dsh-llama-cpp-provider) | llama.cpp provider plugin for DeepSeek Harness. Starts llama.cpp's server with DSH, loads models automatically, and keeps your conversations on your computer. | `dsh-llama-cpp-provider` `deepseek-harness` `deepseek-harness-desktop` `deepseek-harness-plugin` | 可直装 | ⛔️ 高风险 | 2026-11-27 |
@@ -629,7 +628,7 @@
 | [codesimplebird/dsh-plugins](https://github.com/codesimplebird/dsh-plugins) | DSH（DeepSeek Harness）插件与配置集合：每轮模型显示、任务总用时、任务收尾、会话全文搜索、免费联网搜索、额度面板等 | `dsh-plugins` `agent-harness` `coding-agent` `deepseek` | 子包 | ✅ 通过 | 2026-11-30 |
 | [buger-gif/dsh-remote-huaweicloud-devbridge](https://github.com/buger-gif/dsh-remote-huaweicloud-devbridge) | 把本机 DeepSeek Harness（DSH）的 Web 界面安全地交给远端设备远控：侧边栏点一下「开启远控」， 扫个码，手机/另一台电脑就能打开你本机跑着的 DSH。  华为云 DevBridge 只是数据通道：它只负责从本机出站打通一条隧道，不参与身份判断。 公网侧真正的门禁由插件自带的鉴权网关承担——一次性令牌、HMAC 会话 Cookie、失败限流， 以及转发前把所有外部身份头剥干净。它是否留存经过的流量不在本项目控制范围内。 | `dsh-remote-huaweicloud-devbridge` `dsh` | 子包 | ✅ 通过 | 2026-11-27 |
 
-## 记忆与上下文（163）
+## 记忆与上下文（161）
 
 *长期记忆、知识库、压缩与上下文管理*
 
@@ -720,7 +719,6 @@
 | [PersistentJZH/dsh-memory-bond](https://github.com/PersistentJZH/dsh-memory-bond) | A local-first, layered memory plugin for DeepSeek Harness. | `dsh-memory-bond` `deepseek-harness` `memory` | 可直装 | ✅ 通过 | 2026-12-07 |
 | [RestRegular/dsh-powerup](https://github.com/RestRegular/dsh-powerup) | Install this plugin and you can: right-click Trajectory rows to copy, quote, export, fork and copy step refs; add stop reasons to background jobs; one-click install/update plugins; make the sidebar a drag-sortable icon grid with folders and back/restart/close tiles; switch running sessions from the title; locate the current session in the workspace | `dsh-powerup` `context-menu` `deepseek` `deepseek-harness` | 可直装 | ✅ 通过 | 2026-11-27 |
 | [wangzhen110/omni-memory](https://github.com/wangzhen110/omni-memory) | 全息记忆：本地优先的 AI 长期记忆。MCP / HTTP / CLI，SQLite，零云端依赖，AGPL-3.0。 | `omni-memory` `agpl` `ai-memory` `cli` | 可直装 | ✅ 通过 | 2026-11-27 |
-| [hyw032120/dsh-memory-space](https://github.com/hyw032120/dsh-memory-space) | Long-term memory for DeepSeek Harness: a profile injected into every conversation, candidate memories, on-demand recall, timer-based organizing, and Git sync of the data folder. | `dsh-memory-space` `deepseek-harness` `dsh` `git-sync` | 可直装 | ✅ 通过 | 2026-11-27 |
 | [Mooling0602/dsh-span-compaction](https://github.com/Mooling0602/dsh-span-compaction) | Bounded-replay compaction engine for DeepSeek Harness: caps every summarization pass, adds model-driven compaction tools and a context-pressure reminder. | `dsh-span-compaction` `context-compaction` `deepseek-harness` `dsh` | 可直装 | ✅ 通过 | 2026-11-27 |
 | [zwebzzz/almost-for-ever](https://github.com/zwebzzz/almost-for-ever) | Persistent memory & local Markdown knowledge base for DSH · 本地长期记忆、个人知识库、全文检索与可视化编辑 | `almost-for-ever` `agent-memory` `deepseek-harness` `dsh` | 可直装 | ✅ 通过 | 2026-11-27 |
 | [XinAnzzZ/dsh-session-manager](https://github.com/XinAnzzZ/dsh-session-manager) | Nested session folders for the DeepSeek Harness sidebar: folders, drag sorting, clickable activity counts, and session tags. | `dsh-session-manager` `deepseek-harness` `dsh` `folders` | 可直装 | ✅ 通过 | 2026-11-27 |
@@ -770,7 +768,6 @@
 | [abrahamadams2436-glitch/dsh-xiaoyu-wake](https://github.com/abrahamadams2436-glitch/dsh-xiaoyu-wake) | Wake card for DSH: before you speak, it calls your name and reads your memory back. Same ta wakes on the next machine. | `dsh-xiaoyu-wake` | 可直装 | ✅ 通过 | 2026-11-27 |
 | [pandaman0759/dsh-tts-voice](https://github.com/pandaman0759/dsh-tts-voice) | DeepSeek Harness plugin: end-of-turn voice summary via Breeze TTS, played from memory (nothing written to disk), plus daily credit check-in. | `dsh-tts-voice` `deepseek-harness` `dsh-plugin-ui` | 可直装 | ✅ 通过 | 2026-12-14 |
 | [Missher12/Missher-DSH-Context-Manager](https://github.com/Missher12/Missher-DSH-Context-Manager) | Independent Missher plugin: current source, installable bundle and documentation.；桌面入口与其他插件见主页链接。 | `Missher-DSH-Context-Manager` `deepseek-harness` | 可直装 | ✅ 通过 | 2026-12-14 |
-| [XiaoleC05/dsh-assist-suite](https://github.com/XiaoleC05/dsh-assist-suite) | DeepSeek Harness 对话助手：长期记忆、输入增强与 15 种表达风格，一个插件一个安装项。 | `dsh-assist-suite` `deepseek-harness` `dsh` | 可直装 | ✅ 通过 | 2026-12-14 |
 | [architect321/dsh-hindsight-panel](https://github.com/architect321/dsh-hindsight-panel) | DSH 插件：Hindsight 记忆视图（只读查看记忆库/页面/文档，并处理异步整理任务） | `dsh-hindsight-panel` | 可直装 | ✅ 通过 | 2026-12-14 |
 | [albumsean441-lang/psyche-core](https://github.com/albumsean441-lang/psyche-core) | PsycheCore 是 DeepSeek Harness（DSH）的长期记忆与会话决策插件。普赛珂能在群聊里按发言人接续话题。你可以追溯一条记忆的出处，查看它为什么被召回，以及回复是否送达。 | `psyche-core` `dsh-plugins` | 可直装 | ✅ 通过 | 2026-12-14 |
 | [Shuifa0422/dsh-todo-guard](https://github.com/Shuifa0422/dsh-todo-guard) | Keeps an agent's DSH todo list truthful in real time: compaction-surviving rule, stale-list reminders, and turn-stop reconciliation. | `dsh-todo-guard` | 可直装 | ✅ 通过 | 2026-12-14 |
@@ -1100,7 +1097,7 @@
 | [fongap-labs/plugins](https://github.com/fongap-labs/plugins) | 文档导航：[文档索引](docs/README.md) | `plugins` `delta-plugin` | 子包 | ✅ 通过 | 2026-12-14 |
 | [pddrwang/dsh-ddj](https://github.com/pddrwang/dsh-ddj) | 叮咚鸡 DSH 套件：生物医学研究闭环工作台 + 预设 + 技能 + 工具（本地优先） | `dsh-ddj` `agent` `biomedical-research` `dsh` | 子包 | ✅ 通过 | 2026-11-30 |
 
-## 图像与多媒体（51）
+## 图像与多媒体（50）
 
 *绘图、生图、3D、音视频*
 
@@ -1156,7 +1153,6 @@
 | [RedHeartSecretMan/dsh-plugins](https://github.com/RedHeartSecretMan/dsh-plugins) | DeepSeek Harness plugins: a catalog of self-contained, installable bundles. | `dsh-plugins` `deepseek-harness` | 子包 | ✅ 通过 | 2026-11-27 |
 | [voltarenyah/dsh-automation-suite](https://github.com/voltarenyah/dsh-automation-suite) | A DeepSeek Harness distribution built for industrial automation | `dsh-automation-suite` `agent-tools` `ai-agent` `ai-agents` | 子包 | ✅ 通过 | 2026-12-06 |
 | [ariselkurenai/dsh-splash](https://github.com/ariselkurenai/dsh-splash) | DSH Web 启动动画「张力汇聚 Tensile Convergence」。Worker + OffscreenCanvas 抗主线程卡顿，原生 canvas 零依赖 | `dsh-splash` `animation` `deepseek-harness` `dsh` | 子包 | ✅ 通过 | 2026-11-30 |
-| [yeisme/muweave-dsh](https://github.com/yeisme/muweave-dsh) | MuWeave DSH creator plugin suite — bundle CLI, host core RPC, workbench/eikona/script/drama/schedule plugins | `muweave-dsh` `ai-video` `creator-tools` `deepseek-harness` | 子包 | ✅ 通过 | 2026-11-27 |
 
 ## 工具与能力（151）
 
@@ -1316,7 +1312,7 @@
 | [changguo1998/dsh-toolset](https://github.com/changguo1998/dsh-toolset) | My self-used deepseek harness plugins | `dsh-toolset` `dsh` `dsh-plugins` | 子包 | ✅ 通过 | 2026-12-05 |
 | [yf-river/dsh-tools](https://github.com/yf-river/dsh-tools) | DeepSeek Harness 的技能与插件集合。 | `dsh-tools` `deepseek-harness` | 子包 | ⛔️ 高风险 | 2026-11-27 |
 
-## 其他（451）
+## 其他（449）
 
 *暂未归类的插件*
 
@@ -1559,7 +1555,6 @@
 | [sdlhs/dsh-file-shelf](https://github.com/sdlhs/dsh-file-shelf) | A file shelf (中转站) inside DeepSeek Harness — pin any file, open it with one click. DSH web client plugin. | `dsh-file-shelf` `dsh-plugin-desktop` `dsh-plugin-market` `dsh-plugins` | 可直装 | ✅ 通过 | 2026-12-05 |
 | [kormoran/dsh-additions](https://github.com/kormoran/dsh-additions) | Plugin for DeepSeek Harness - gives a new workspace to an old chat. Or moves an old chat to another workspace. | `dsh-additions` `dsh` `dsh-bundle` `dsh-plugins` | 可直装 | ✅ 通过 | 2026-12-05 |
 | [lmzhen/dsh-evolution](https://github.com/lmzhen/dsh-evolution) | Hermes-inspired agent self-evolution plugin family, purpose-built for DeepSeek Harness | `dsh-evolution` `agent` `deepseek` `dsh` | 子包 | ✅ 通过 | 2026-11-30 |
-| [nobu2333/dsh-game-bridge](https://github.com/nobu2333/dsh-game-bridge) | 让 DeepSeek Harness 的模型能看见并操作慢节奏游戏。 | `dsh-game-bridge` `dsh-plugin-market` `dsh-plugins` | 可直装 | ✅ 通过 | 2026-11-25 |
 | [xiaochouxia11/dsh-input-assistant](https://github.com/xiaochouxia11/dsh-input-assistant) | 输入助手 · Input Assistant for DeepSeek Harness: native references, input history, and local completion | `dsh-input-assistant` `deepseek-harness` `input-assistant` | 可直装 | ✅ 通过 | 2026-12-07 |
 | [PotatoTed/dsh-login-qr](https://github.com/PotatoTed/dsh-login-qr) | DSH Web 的「登录二维码」插件：在输入框下方加一个小按钮，点开显示当前登录链接的 | `dsh-login-qr` | 可直装 | ✅ 通过 | 2026-12-07 |
 | [libin199395-arch/dsh-plugin-solution](https://github.com/libin199395-arch/dsh-plugin-solution) | 方案工作台 | `dsh-plugin-solution` | 可直装 | ✅ 通过 | 2026-12-07 |
@@ -1694,7 +1689,6 @@
 | [axns8888/dsh-session-list-refresh](https://github.com/axns8888/dsh-session-list-refresh) | Independent DSH plugin that refreshes session lists after external persistence changes | `dsh-session-list-refresh` `deepseek-harness` | 可直装 | ✅ 通过 | 2026-11-27 |
 | [unifilitence/dsh-perf-guard](https://github.com/unifilitence/dsh-perf-guard) | Zero-polling performance guard, reversible session cold-archiver, and on-demand storage doctor for DeepSeek Harness (DSH). | `dsh-perf-guard` `deepseek-harness` `performance` | 可直装 | ✅ 通过 | 2026-11-27 |
 | [onup-1/dsh-message-edit-0.3.0](https://github.com/onup-1/dsh-message-edit-0.3.0) | Unofficial DSH 0.2.x port of Moeblack/dsh-message-edit — branch-based edit / reroll / retry with version switching | `dsh-message-edit-0.3.0` `deepseek-harness` `dsh` | 可直装 | ✅ 通过 | 2026-11-27 |
-| [Charlieeeo/dsh-next-reply-chips](https://github.com/Charlieeeo/dsh-next-reply-chips) | 每条回答下方给出最多 3 个可点击的下一步：建议随主回复一起产出、不额外调用模型，点一下可直接发送或只填进输入框。Clickable next-reply chips under every answer in dsh. The suggestions come with the reply itself — no extra model call — and a click either sends or fills the composer. | `dsh-next-reply-chips` `deepseek-harness` | 可直装 | ✅ 通过 | 2026-11-27 |
 | [hluica/dsh-custom-css](https://github.com/hluica/dsh-custom-css) | Edit a custom CSS fragment and apply it to the DeepSeek Harness interface live; only local files may be referenced. | `dsh-custom-css` `deepseek-harness` `deepseek-harness-plugin` | 可直装 | ✅ 通过 | 2026-11-27 |
 | [hluica/dsh-agent-preset-text](https://github.com/hluica/dsh-agent-preset-text) | Take over Agent preset names and descriptions at display time by locale, preset and runtime conditions, without modifying the presets. | `dsh-agent-preset-text` `deepseek-harness` `deepseek-harness-plugin` | 可直装 | ✅ 通过 | 2026-11-27 |
 | [Tsukiiiiiovo/valo-lookup](https://github.com/Tsukiiiiiovo/valo-lookup) | Valorant agent-ability and map-callout lookup plugin for DeepSeek Harness | `valo-lookup` `deepseek-harness` `valorant` | 可直装 | ✅ 通过 | 2026-11-27 |

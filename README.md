@@ -2,6 +2,12 @@
 
 把 GitHub 上**真正能在 DeepSeek Harness（DSH）里装上用**的插件挑出来，逐个校验结构、做一次静态安全筛查，然后生成一个可以搜索、按分类和标签筛选的静态索引页。
 
+同时仓库会生成一份 **DSH 自定义插件索引（format 1）**，可以直接在 DSH 的「发现」页里添加为索引源，搜索并点击安装：
+
+```
+https://flairamos.github.io/dsh-hub/market/index.json
+```
+
 > 仓库地址：<https://github.com/flairamos/dsh-hub>
 > 在线地址：<https://flairamos.github.io/dsh-hub/>
 
@@ -55,6 +61,32 @@ DSH 的插件（bundle）有明确契约：`package.json` 里声明 `dsh.bundle.
 
 刻意不算风险的两项：调用系统命令（`child_process`）和压缩后的构建产物——这在 DSH 插件里太常见了，标红只会淹没真正的信号，所以只作为「仅供参考」记录。
 
+## 在 DSH「发现」页里使用
+
+DSH 的插件索引是一个带 `format: 1` 的 JSON 文件，DSH 读取后走自带的插件管理器安装。启用方式：
+
+1. 打开 DSH 的**插件**页，在**实验性插件**下启用「自定义插件索引」（旧版本叫「自定义插件市场」）。
+2. 切到**发现**标签，点击**添加索引源**。
+3. 填入：`https://flairamos.github.io/dsh-hub/market/index.json`。
+
+索引规则：
+
+- 只收录可安装的 `bundle` 和 monorepo 子包（`adjacent`）；`bundle-lite`（未声明 `dsh.bundle`）、高风险（`risky`）、已归档和 `private` 包不进入索引。
+- 优先使用 npm 来源（列出声明了 `dsh.bundle` 的未弃用版本、真实发布时间、`engines.dsh` 和 npm 周下载量）；npm 上没有可用版本时，改用 Git 来源，枚举匹配的版本 tag（最多 100 个，另加默认分支 HEAD），每个版本固定到 40 位 commit 并读取该 commit 的 `package.json` 校验。
+- 高风险插件留在网页索引里作为参考，但不会出现在 DSH 索引源中；「需复核」的插件会带 `Static check: needs review` 标签；monorepo 子包带 `subpackage` 标签；GitHub topics 会映射到固定标签集合，插件图标使用作者 GitHub 头像。
+- 格式 1 不承载静态扫描结论，**索引里出现不代表安全审计通过**。安装前请回到本页或仓库核对确认框里的来源。
+- **可用性清理**：仓库已删除、变为私有或无法访问（明确 404/410/451）时，会立即从网页数据和 DSH 索引两边一起清理；限流、超时、5xx 等临时失败最多沿用上一版 7 天，超过宽限期后清理；`data/market-state.json` 记录每个插件的最后成功时间与连续失败次数。
+
+生成命令：
+
+```bash
+npm run market         # 读取 data/plugins.json，生成 market/index.json 并清理不可访问记录
+npm run prune          # 只做一轮全量可用性检查，同步清理 data/plugins.json、market/index.json 和 docs/INDEX.md
+npm run prune -- --dry-run  # 只报告将清理哪些仓库，不写文件
+```
+
+`npm run crawl` / `crawl:fast` / `crawl:fresh` 也会在抓取后自动生成它。配置了 `GITHUB_TOKEN` 时会用 GitHub API 读取仓库状态和 commit 时间（每次运行最多 4500 次 commit 时间查询，超出后回退到仓库的 `pushed_at`）；未配置时仓库检查退回 GitHub 页面 HEAD，Git 来源的 `publishTimestamp` 退回到 `pushed_at`。
+
 ## 索引清单
 
 除了网页，仓库里还有一份自动生成的 Markdown 清单：[docs/INDEX.md](docs/INDEX.md)。它按分类列出全部插件，带仓库链接、简介、标签和安全等级。每周自动更新时，`git diff` 就是「这一周新增/移除了哪些插件」。
@@ -65,20 +97,24 @@ node scripts/markdown.mjs   # 从 data/plugins.json 重新生成 docs/INDEX.md
 
 ## 快速开始
 
-要求 Node.js 20 或更高版本，零运行时依赖，不需要 `npm install`。
+要求 Node.js 20 或更高版本，站点和抓取脚本零运行时依赖。只有 `npm run check` 会用到 DSH 官方索引校验器（`@deepseek-ai/dsh-plugin-market-index`，仅作为 devDependency），第一次校验前：
 
 ```bash
-# 抓取 + 校验 + 生成 data/plugins.json（打 GitHub 搜索 API，未认证 10 次/分钟）
+npm install
+```
+
+```bash
+# 抓取 + 校验 + 生成 data/plugins.json + 生成 market/index.json（打 GitHub 搜索 API，未认证 10 次/分钟）
 npm run crawl
 
-# 复用 data/cache/candidates.json，不再打搜索 API
+# 复用 data/cache/candidates.json，不再打搜索 API（仍会解析 npm/Git 来源并生成 market/index.json）
 npm run crawl:fast
 
 # 本地预览
 npm run dev
 # 打开 http://127.0.0.1:4173
 
-# 校验数据完整性
+# 校验数据完整性与 DSH 官方 format 1 规则
 npm run check
 ```
 
@@ -110,7 +146,7 @@ $env:GITHUB_TOKEN = 'ghp_xxx'; npm run crawl
 
 - 每周一 04:17 UTC（北京时间 12:17）自动跑，手动触发走 **Actions → Weekly DSH Plugin Crawl → Run workflow**。
 - 用仓库自带的 `GITHUB_TOKEN` 提高搜索限额，不需要额外配 secret。
-- 跑完自动 `git commit` 更新 `data/plugins.json` 和 `docs/INDEX.md`，Pages 随即重新部署。
+- 跑完自动 `git commit` 更新 `data/plugins.json`、`data/market-state.json`、`docs/INDEX.md` 和 `market/index.json`，Pages 随即重新部署。
 - 这一周没有变化时也会提一个空提交：GitHub 会在公开仓库 **60 天无提交后自动停用定时任务**，这个空提交当心跳，顺便让「这周跑过了」在提交历史里可见。
 
 ## 数据结构
@@ -170,7 +206,43 @@ $env:GITHUB_TOKEN = 'ghp_xxx'; npm run crawl
 - `compatibility` 来自 `package.json` 的 `dsh.compatibility.dshReleases`，表示作者声明的兼容 DSH 版本。
 - `score` = 星标（对数）+ 新鲜度（半衰期 90 天）+ 结构完整度 − 风险惩罚，只用于默认排序。
 - `security.coverage` 记录这次扫描到底看到了什么：`source`（读到源码）、`artifact`（只看到构建产物）、`none`（没取到文件）。入口文件不存在时会退回读 `src/` 下的源码。
-- 本轮没抓到、但 45 天内见过的插件会保留，不会因为一次抓取失败就从索引里消失。
+- 本轮没抓到、但 45 天内见过且仓库仍可访问的插件会保留；仓库明确已删除/私有的会立即清理，临时检查失败最多宽限 7 天。解析进 DSH 索引的记录会带一个 `market` 标记（包名、版本数、最新版本、来源类型）。
+
+### DSH 插件索引 `market/index.json`
+
+按 [DSH 插件索引格式（format 1）](https://deepseek-harness.github.io/deepseek-harness/guide/plugin-market) 生成，核心结构：
+
+```json
+{
+  "format": 1,
+  "title": { "en": "DSH Hub Plugin Index", "zh": "DSH Hub 插件索引" },
+  "metadata": {
+    "categories": { "ui": { "title": { "en": "UI & Themes", "zh": "界面与主题" } } },
+    "labels": { "security-review": { "title": { "en": "Static check: needs review", "zh": "静态检查：需复核" } } },
+    "sortKeys": { "github_stars": { "title": { "en": "GitHub stars", "zh": "GitHub 星标" }, "order": "desc" } }
+  },
+  "plugins": [
+    {
+      "name": "@deepseek-harness-tui/dsh-tui",
+      "title": "dsh-TUI",
+      "description": "…",
+      "author": "ccch1mneyyy",
+      "homepage": "https://dshtui.com/",
+      "repository": { "url": "https://github.com/ccch1mneyyy/dsh-TUI" },
+      "metadata": { "category": "ui", "sortKeys": { "github_stars": 8345 } },
+      "versions": [
+        { "version": "0.20.2", "publishTimestamp": 1790000000, "source": { "type": "npm" }, "engines": { "dsh": ">=0.2.0" } }
+      ]
+    }
+  ]
+}
+```
+
+- 插件名使用 npm 包名并保证唯一；重复包名保留评分更高的一条。
+- npm 有可用版本时使用 `source.type = "npm"`；否则使用 `source.type = "git"`，必须带 40 位 commit，子包带 `path`。Git 来源会枚举匹配的版本 tag（`v1.2.3`、`1.2.3`、`<包名>@1.2.3`），最多保留 100 个版本。
+- 每次生成会合并上一版 `market/index.json` 里同插件的旧版本，保留版本历史；但明确不可访问的仓库会立即清理，临时失败只在 7 天宽限期内沿用旧记录。
+- 可用性状态保存在 `data/market-state.json`（不写入 format 1 索引本身），包含每个插件的 `lastOkAt`、`lastAttemptAt`、`consecutiveFailures`、`lastError`。
+- `npm run check` 会同时校验网页数据和这份 DSH 索引：先跑内置规则，再调用官方 `@deepseek-ai/dsh-plugin-market-index` 的 `parseMarketIndex` 和 `marketInstallTarget` 校验格式及安装参数，并检查网页数据里的 `market` 收录标记与索引一致。
 
 ## 目录结构
 
@@ -183,24 +255,31 @@ $env:GITHUB_TOKEN = 'ghp_xxx'; npm run crawl
 │   └── favicon.svg
 ├── data/
 │   ├── plugins.json              # 前端读取的数据（由脚本生成）
+│   ├── market-state.json         # 可用性检查状态（由 market.mjs 生成）
 │   └── cache/                    # 搜索结果缓存（不提交）
 ├── docs/
 │   ├── INDEX.md                  # 自动生成的 Markdown 清单
 │   └── preview.png               # 首页预览图
+├── market/
+│   └── index.json                # DSH 插件索引（format 1，自动生成）
 ├── scripts/
-│   ├── config.mjs                # 发现源、收录规则、安全规则、评分权重
+│   ├── config.mjs                # 发现源、收录规则、安全规则、评分权重、索引配置
 │   ├── discover.mjs              # GitHub 搜索：topic + 排序 + 翻页
 │   ├── verify.mjs                # 结构校验：文件树 → package.json → cordis.patch.yml
 │   ├── security.mjs              # 静态安全扫描
 │   ├── classifier.mjs            # 分类规则
 │   ├── score.mjs                 # 评分
 │   ├── build.mjs                 # 主流程
+│   ├── availability.mjs          # 仓库可用性检查（区分删除与临时失败）
+│   ├── market.mjs                # 生成并校验 DSH format 1 索引
+│   ├── prune.mjs                 # 手动全量清理不可访问记录
 │   ├── markdown.mjs              # 生成 docs/INDEX.md
 │   ├── serve.mjs                 # 本地静态服务器
-│   ├── validate.mjs              # 数据校验
-│   └── lib/http.mjs              # 带并发闸门和重试的 HTTP
+│   ├── validate.mjs              # 数据校验 + 官方 format 1 校验器
+│   └── lib/                      # HTTP 工具、统计汇总
 ├── index.html
-└── package.json
+├── package.json
+└── package-lock.json
 ```
 
 ## 自定义
@@ -217,6 +296,8 @@ $env:GITHUB_TOKEN = 'ghp_xxx'; npm run crawl
 - **单次抓取只覆盖搜索前几页**（默认每查询 3 页 × 100 条）。3.5 万个带 topic 的仓库不可能一次全抓，索引是「抽样 + 每周增量」，不是全量目录。
 - **结构校验靠静态文件判断**，不真正安装。声称兼容但跑不起来的插件，结构校验拦不住。
 - **分类靠关键词规则**，会有误判；点卡片进详情可以自己判断。
+- **DSH 索引源有收录门槛**：npm 上没有声明 `dsh.bundle` 的版本、Git 仓库取不到合法 bundle 的条目不会进入 `market/index.json`（清理明细会打印在 `npm run market` 日志里）；仓库仍可访问但只是缺可安装版本时仍留在网页索引里，仓库已删除/私有/不可访问时两边一起清理。
+- **可用性检查依赖网络**：没有 `GITHUB_TOKEN` 时逐个 HEAD 访问 github.com，速度较慢且可能被限流；限流只会算作临时失败，不会立刻删数据，连续失败超过 7 天才清理。
 
 ## 相关
 

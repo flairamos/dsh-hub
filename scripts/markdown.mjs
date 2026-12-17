@@ -75,6 +75,8 @@ export function renderIndex(data) {
   lines.push('');
   lines.push('[← 回到 README](../README.md) · [在线索引](https://flairamos.github.io/dsh-hub/)');
   lines.push('');
+  lines.push('DSH format 1 索引源：<https://flairamos.github.io/dsh-hub/market/index.json>（插件页启用「自定义插件索引」→ 发现 → 添加索引源）');
+  lines.push('');
 
   for (const cat of cats) {
     const list = byCat.get(cat.id) || [];

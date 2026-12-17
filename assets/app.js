@@ -274,6 +274,29 @@ function bind() {
     if (e.target.dataset.close !== undefined) closeModal();
   });
 
+  const indexUrl = 'https://flairamos.github.io/dsh-hub/market/index.json';
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-copy-index]');
+    if (!btn) return;
+    try {
+      await navigator.clipboard.writeText(indexUrl);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = indexUrl;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    const old = btn.textContent;
+    btn.textContent = '已复制';
+    setTimeout(() => {
+      btn.textContent = old;
+    }, 1400);
+  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !$('#modal').hidden) closeModal();
   });

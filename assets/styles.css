@@ -652,6 +652,17 @@ code {
   padding: 11px 13px;
 }
 
+.index-source {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.index-source code {
+  word-break: break-all;
+}
+
 @media (max-width: 640px) {
   .hero {
     padding: 40px 0 24px;

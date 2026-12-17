@@ -19,6 +19,8 @@ import { computeScore } from './score.mjs';
 import { writeIndex } from './markdown.mjs';
 import { ACCEPTED_KINDS, EXCLUDE_PATTERNS, SITE, KIND } from './config.mjs';
 import { limiter } from './lib/http.mjs';
+import { summarize } from './lib/summary.mjs';
+import { checkGitHubRepo, TRANSIENT_GRACE_MS } from './availability.mjs';
 
 const OUT = path.join('data', 'plugins.json');
 const CANDIDATES = path.join('data', 'cache', 'candidates.json');
@@ -83,6 +85,10 @@ async function buildRecord(candidate) {
     packageName: verified.packageName,
     packageVersion: verified.packageVersion,
     packageDir: verified.packageDir,
+    enginesDsh: verified.enginesDsh || null,
+    private: Boolean(verified.private),
+    hasDshBundle: Boolean(verified.hasDshBundle),
+    defaultBranch: candidate.default_branch || null,
     license: verified.license || candidate.license,
     language: candidate.language,
     stars: candidate.stars,
@@ -140,9 +146,8 @@ async function mergePrevious(fresh) {
   }
 
   const freshIds = new Set(fresh.map((r) => r.id));
-  let kept = 0;
+  const retainedCandidates = [];
   let dropped = 0;
-  const out = fresh.slice();
   for (const old of prev.plugins || []) {
     if (freshIds.has(old.id)) continue;
     const seenAt = new Date(old.lastSeenAt || old.pushed_at || 0).getTime();
@@ -150,11 +155,52 @@ async function mergePrevious(fresh) {
       dropped++;
       continue;
     }
-    out.push(old);
-    kept++;
+    retainedCandidates.push(old);
   }
 
-  log(`合并旧数据：新增 ${fresh.length - fresh.filter((r) => prevMap.has(r.id)).length} 条、保留旧 ${kept} 条、丢弃过旧 ${dropped} 条`);
+  // 对「上一版有、本轮没重新校验到」的记录查一次仓库可用性：
+  // 明确 404/私有/删除 → 立即清理；临时失败只保留 7 天；仓库可访问但没被抓到按原 45 天策略保留。
+  const checkGate = limiter(8);
+  let kept = 0;
+  let gone = 0;
+  const keptOld = await Promise.all(
+    retainedCandidates.map((old) =>
+      checkGate(async () => {
+        // 调试用的 --limit 构建不触发清理，避免只检查一小部分时误删数据
+        if (Number.isFinite(limit)) {
+          kept++;
+          return old;
+        }
+        try {
+          const avail = await checkGitHubRepo(old.full_name);
+          if (avail.status === 'gone') {
+            gone++;
+            log(`  ! 清理不可访问仓库：${old.full_name}（${avail.reason || avail.status}）`);
+            return null;
+          }
+          if (avail.status === 'transient') {
+            const lastSeen = new Date(old.lastSeenAt || old.pushed_at || 0).getTime();
+            if (now - lastSeen > TRANSIENT_GRACE_MS) {
+              gone++;
+              log(`  ! 临时检查失败超过 ${TRANSIENT_GRACE_MS / 86_400_000} 天，清理：${old.full_name}（${avail.reason}）`);
+              return null;
+            }
+          }
+          kept++;
+          return old;
+        } catch {
+          // 可用性检查本身异常时不贸然删除
+          kept++;
+          return old;
+        }
+      }),
+    ),
+  );
+  const out = fresh.concat(keptOld.filter(Boolean));
+
+  log(
+    `合并旧数据：新增 ${fresh.length - fresh.filter((r) => prevMap.has(r.id)).length} 条、保留旧 ${kept} 条、清理不可访问 ${gone} 条、丢弃过旧 ${dropped} 条`,
+  );
   return out;
 }
 
@@ -200,26 +246,7 @@ async function main() {
 
   records.sort((a, b) => b.score - a.score || b.stars - a.stars);
 
-  const categoryCounts = CATEGORIES.map((c) => ({
-    ...c,
-    count: records.filter((r) => r.category === c.id).length,
-  }));
-
-  const stats = {
-    total: records.length,
-    installable: records.filter((r) => r.kind === KIND.BUNDLE).length,
-    needsManual: records.filter((r) => r.kind !== KIND.BUNDLE).length,
-    clean: records.filter((r) => r.security?.level === 'clean').length,
-    review: records.filter((r) => r.security?.level === 'review').length,
-    risky: records.filter((r) => r.security?.level === 'risky').length,
-    topLanguages: Object.entries(
-      records.reduce((m, r) => ((m[r.language] = (m[r.language] || 0) + 1), m), {}),
-    )
-      .filter(([k]) => k)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 6)
-      .map(([name, count]) => ({ name, count })),
-  };
+  const { stats, categories: categoryCounts } = summarize(records, CATEGORIES);
 
   const data = {
     generatedAt: nowIso,

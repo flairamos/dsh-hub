@@ -24,6 +24,10 @@ jobs:
         with:
           node-version: 20
 
+      # 只用于 validate.mjs 里的 DSH 官方索引校验器，运行时代码仍零依赖
+      - name: Install dev dependencies
+        run: npm ci --no-audit --no-fund
+
       # 搜索与文件树缓存，减少重复请求
       - uses: actions/cache@v4
         with:
@@ -36,6 +40,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/build.mjs
 
+      - name: Generate DSH plugin market index
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/market.mjs
+
       - name: Validate data
         run: node scripts/validate.mjs
 
@@ -44,7 +53,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/plugins.json docs/INDEX.md
+          git add data/plugins.json data/market-state.json docs/INDEX.md market/index.json
           if git diff --cached --quiet; then
             # 没有变化也留一个空提交：GitHub 会在公开仓库 60 天无提交后自动停用定时任务，
             # 每周一次的空提交既当心跳，也让「这周跑过了」在历史里可见。

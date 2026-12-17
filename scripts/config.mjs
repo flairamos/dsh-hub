@@ -136,3 +136,99 @@ export const SCORE = {
   hasTags: 5,
   riskPenalty: { high: 60, medium: 12, low: 2 },
 };
+
+/**
+ * DSH 插件索引（format 1）：供 DSH「发现」页直接读取并安装。
+ *
+ * 格式文档：https://deepseek-harness.github.io/deepseek-harness/guide/plugin-market
+ * 它只承载可安装的版本与精确来源，不承载安全结论；安全说明仍留在网页上，
+ * review 级别的插件会通过 label 提示。
+ */
+export const MARKET = {
+  output: 'market/index.json',
+  indexUrl: `${SITE.pages}market/index.json`,
+  title: { en: 'DSH Hub Plugin Index', zh: 'DSH Hub 插件索引' },
+  description: {
+    en: 'Community index of DSH bundles. Static checks are not a security audit.',
+    zh: '社区整理的 DSH 插件索引。静态检查不等于安全审计，安装前请自行复核。',
+  },
+  /** format 1 的 LocalizedText 必须带 en；这里补上分类英文名。 */
+  categoryEn: {
+    ui: 'UI & Themes',
+    integration: 'Integrations',
+    model: 'Models & Gateways',
+    memory: 'Memory & Context',
+    workflow: 'Agents & Workflows',
+    dev: 'Development & Testing',
+    media: 'Media',
+    tool: 'Tools',
+    other: 'Other',
+  },
+  labels: {
+    'security-review': {
+      title: { en: 'Static check: needs review', zh: '静态检查：需复核' },
+    },
+    subpackage: {
+      title: { en: 'Monorepo subpackage', zh: 'Monorepo 子包' },
+    },
+    mcp: { title: { en: 'MCP', zh: 'MCP' } },
+    skills: { title: { en: 'Skills', zh: '技能' } },
+    themes: { title: { en: 'Themes & UI', zh: '主题与界面' } },
+    tui: { title: { en: 'TUI', zh: 'TUI' } },
+    memory: { title: { en: 'Memory & Knowledge', zh: '记忆与知识库' } },
+    search: { title: { en: 'Search', zh: '搜索' } },
+    image: { title: { en: 'Images & Video', zh: '图像与视频' } },
+    voice: { title: { en: 'Voice & Audio', zh: '语音与音频' } },
+    im: { title: { en: 'IM & Chat Bots', zh: '即时通讯' } },
+    browser: { title: { en: 'Browser & Computer Use', zh: '浏览器与电脑操作' } },
+  },
+  /** 从 GitHub topics 映射到上面声明的固定标签集合，避免动态标签污染索引。 */
+  topicLabels: {
+    mcp: 'mcp',
+    'mcp-server': 'mcp',
+    skill: 'skills',
+    skills: 'skills',
+    theme: 'themes',
+    themes: 'themes',
+    skin: 'themes',
+    wallpaper: 'themes',
+    sidebar: 'themes',
+    ui: 'themes',
+    tui: 'tui',
+    memory: 'memory',
+    rag: 'memory',
+    'knowledge-base': 'memory',
+    search: 'search',
+    'web-search': 'search',
+    image: 'image',
+    imagegen: 'image',
+    'image-generation': 'image',
+    video: 'image',
+    audio: 'voice',
+    voice: 'voice',
+    tts: 'voice',
+    stt: 'voice',
+    feishu: 'im',
+    lark: 'im',
+    wecom: 'im',
+    wechat: 'im',
+    dingtalk: 'im',
+    slack: 'im',
+    telegram: 'im',
+    discord: 'im',
+    browser: 'browser',
+    'computer-use': 'browser',
+  },
+  sortKeys: {
+    github_stars: {
+      title: { en: 'GitHub stars', zh: 'GitHub 星标' },
+      order: 'desc',
+    },
+    npm_weekly_downloads: {
+      title: { en: 'Weekly npm downloads', zh: 'npm 周下载量' },
+      order: 'desc',
+    },
+  },
+  /** Git 仓库最多保留的历史 tag 版本数。 */
+  maxGitVersions: 100,
+};

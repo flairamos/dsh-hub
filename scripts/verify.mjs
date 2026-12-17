@@ -113,6 +113,9 @@ function baseResult(candidate) {
     hasClient: false,
     compatibility: null,
     packageDir: null,
+    enginesDsh: null,
+    private: false,
+    hasDshBundle: false,
     tree: null,
     scripts: null,
     dependencies: null,
@@ -126,6 +129,9 @@ function applyPkg(result, pkg, text, dir) {
   result.license = pkg.license ?? result.license;
   result.entry = findEntry(pkg);
   result.hasClient = Boolean(pkg.dsh?.client);
+  result.hasDshBundle = Boolean(pkg.dsh?.bundle);
+  result.enginesDsh = typeof pkg.engines?.dsh === 'string' && pkg.engines.dsh.trim() ? pkg.engines.dsh.trim() : null;
+  result.private = pkg.private === true;
   result.compatibility = pickCompatibility(pkg);
   result.packageJsonText = text;
   result.scripts = pkg.scripts ?? null;

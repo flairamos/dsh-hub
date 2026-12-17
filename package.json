@@ -8,11 +8,16 @@
     "node": ">=20"
   },
   "scripts": {
-    "crawl": "node scripts/build.mjs",
-    "crawl:fast": "node scripts/build.mjs --from-cache",
-    "crawl:fresh": "node scripts/build.mjs --fresh",
+    "crawl": "node scripts/build.mjs && node scripts/market.mjs",
+    "crawl:fast": "node scripts/build.mjs --from-cache && node scripts/market.mjs",
+    "crawl:fresh": "node scripts/build.mjs --fresh && node scripts/market.mjs",
+    "market": "node scripts/market.mjs",
+    "prune": "node scripts/prune.mjs",
     "dev": "node scripts/serve.mjs",
     "check": "node scripts/validate.mjs"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-plugin-market-index": "0.3.0-rc.3"
   },
   "repository": {
     "type": "git",

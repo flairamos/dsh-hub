@@ -103,11 +103,36 @@ async function rawAvailable() {
   return rawProbe;
 }
 
+/** 用 GitHub Contents API 兜底读文件（仅在配置了 GITHUB_TOKEN 时），解决 jsDelivr 缓存滞后和 raw 不可用。 */
+async function githubContentsFile(repo, ref, safePath) {
+  const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
+  if (!token) return null;
+  try {
+    const data = await getJson(
+      `https://api.github.com/repos/${repo}/contents/${safePath}?ref=${encodeURIComponent(ref)}`,
+      {
+        timeout: 15000,
+        retries: 1,
+        headers: {
+          Accept: 'application/vnd.github+json',
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+    if (!data || Array.isArray(data) || data.type !== 'file' || typeof data.content !== 'string') return null;
+    // GitHub Contents API 的 content 是带换行的 base64
+    const text = Buffer.from(data.content, 'base64').toString('utf8');
+    return { text, via: 'api' };
+  } catch {
+    return null;
+  }
+}
+
 /**
  * 取仓库里的一个文件，返回 { text, via } 或 null。
  *
  * jsDelivr 优先：它是 GitHub 的镜像，返回 404 就说明文件确实不存在，不必再问 raw。
- * 只有 jsDelivr 出错（限流/超大文件）时才退回 raw。
+ * 只有 jsDelivr 出错（限流/超大文件）时才退回 raw；两者都失败且配置了 token 时用 GitHub API 兜底。
  */
 export async function getRepoFile(repo, branch, path) {
   const safe = path.split('/').map(encodeURIComponent).join('/');
@@ -119,20 +144,21 @@ export async function getRepoFile(repo, branch, path) {
     });
     if (text !== null) return { text, via: 'jsdelivr' };
     // 404：文件不存在。只有 raw 可用时再多问一次，防止 jsDelivr 缓存滞后误判新仓库。
-    if (!(await rawAvailable())) return null;
+    if (!(await rawAvailable())) return await githubContentsFile(repo, branch, safe);
   } catch {
     // jsDelivr 出错，继续尝试 raw
   }
 
-  if (!(await rawAvailable())) return null;
-  try {
-    const text = await getText(`https://raw.githubusercontent.com/${repo}/${branch}/${safe}`, {
-      timeout: 15000,
-      retries: 1,
-    });
-    if (text !== null) return { text, via: 'raw' };
-  } catch {
-    // 两条通道都不通，当作取不到
+  if (await rawAvailable()) {
+    try {
+      const text = await getText(`https://raw.githubusercontent.com/${repo}/${branch}/${safe}`, {
+        timeout: 15000,
+        retries: 1,
+      });
+      if (text !== null) return { text, via: 'raw' };
+    } catch {
+      // raw 也不通，继续用 API 兜底
+    }
   }
-  return null;
+  return await githubContentsFile(repo, branch, safe);
 }
