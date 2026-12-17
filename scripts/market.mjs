@@ -797,7 +797,8 @@ async function main() {
   }
 
   await mkdir(path.dirname(OUT), { recursive: true });
-  await writeFile(OUT, `${JSON.stringify(index, null, 2)}\n`);
+  // 索引体积直接影响 DSH 的 15 秒整包读取超时；紧凑输出可减少约一半体积
+  await writeFile(OUT, `${JSON.stringify(index)}\n`);
 
   // 全量运行才更新状态文件和网页数据中的索引标记，--limit 调试不污染仓库数据
   if (!Number.isFinite(limit)) {
